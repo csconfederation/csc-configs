@@ -34,16 +34,17 @@ Only `s{season}.{revision}` tags are release tags. `live` and `s{season}` are op
 
 ## Plugin Dependencies
 
-All five templates (Match, Scrim, Combine, Preseason, FA-Colo) run the same plugin set.
+All five templates (Match, Scrim, Combine, Preseason, FA-Colo) run the same plugin set, plus CS2FOW on FA-Colo only.
 
 Source of truth: [`manifest.yaml` in csconfederation/plugin-deploy](https://github.com/csconfederation/plugin-deploy/blob/main/manifest.yaml) — this table mirrors it and is updated at every release.
 
 | Plugin | Version | Templates | Notes |
 |--------|---------|-----------|-------|
-| MatchZy | [0.9.2-csc.1](https://github.com/csconfederation/MatchZy/releases/tag/0.9.2-csc.1) | All | CSC fork (private) of upstream 0.9.2, built against CS# 1.0.379 |
+| MatchZy | [0.9.3-csc.1](https://github.com/csconfederation/MatchZy/releases/tag/0.9.3-csc.1) | All | CSC fork (private) of upstream 0.9.3 |
 | CSC Plugin | [0.4.0](https://github.com/csconfederation/csc-plugin/releases/tag/v0.4.0) | All | CSC server integration |
-| Metamod:Source | [2.0.0-git1483](https://github.com/alliedmodders/metamod-source/releases/tag/2.0.0.1483) | All | KHook-capable framework; built from `170058a2f0dbd58106b7c76bfe88a94672295356`, the commit CS# 1.0.379 pins |
-| CounterStrikeSharp | [1.0.379](https://github.com/roflmuffin/CounterStrikeSharp/releases/tag/v1.0.379) | All | Upstream release |
+| Metamod:Source | [2.0.0-git1494](https://github.com/alliedmodders/metamod-source/releases/tag/2.0.0.1494) | All | KHook-capable framework |
+| CounterStrikeSharp | [1.0.381](https://github.com/roflmuffin/CounterStrikeSharp/releases/tag/v1.0.381) | All | Upstream release |
+| CS2FOW | [1.1.0](https://github.com/csconfederation/cs2-fow/releases/tag/v1.1.0) | FA-Colo | CSC-owned anti-wallhack (private); map data `maps-1.42.0.1` |
 
 ---
 
@@ -64,6 +65,19 @@ Template for new entries:
 - Description of change
 - **Breaking:** Description of breaking change (if any)
 -->
+
+### s21.18 — 2026-12-11
+
+**Plugins:**
+- MatchZy 0.9.3-csc.1 (CSC fork) on all templates
+- CSC Plugin 0.4.0 on all templates
+- Metamod:Source 2.0.0-git1494 on all templates
+- CounterStrikeSharp 1.0.381 on all templates
+- CS2FOW 1.1.0 on FA-Colo only
+
+**Changes:**
+- Add `configs/FA-Colo/cfg/cs2fow.cfg` for the CS2FOW canary: `mp_playerid 1` and all values at the plugin's defaults, including smoke occlusion and HE clearing, so FA-Colo play validates the smoke threshold. It ends with the `cs2fow_config_loaded` transaction marker; settings roll back if it is not reached. No `sv_enable_donttransmit` (removed in CS2 1.42).
+- Plugin table and this entry synced to plugin-deploy's manifest (MatchZy 0.9.3-csc.1, CS# 1.0.381, Metamod 1494).
 
 ### s21.17 — 2026-11-04
 
