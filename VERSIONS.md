@@ -76,7 +76,7 @@ Template for new entries:
 - CS2FOW 1.1.0 on FA-Colo only
 
 **Changes:**
-- Add `configs/FA-Colo/cfg/cs2fow.cfg` for the CS2FOW canary: `mp_playerid 1`, smoke occlusion off until the in-game smoke gate passes, other values at the plugin's defaults. It ends with the `cs2fow_config_loaded` transaction marker; settings roll back if it is not reached. No `sv_enable_donttransmit` (removed in CS2 1.42).
+- Add `configs/FA-Colo/cfg/cs2fow.cfg` for the CS2FOW canary: `mp_playerid 1` and all values at the plugin's defaults, including smoke occlusion and HE clearing, so FA-Colo play validates the smoke threshold. It ends with the `cs2fow_config_loaded` transaction marker; settings roll back if it is not reached. No `sv_enable_donttransmit` (removed in CS2 1.42).
 - Plugin table and this entry synced to plugin-deploy's manifest (MatchZy 0.9.3-csc.1, CS# 1.0.381, Metamod 1494).
 
 ### s21.17 — 2026-11-04
