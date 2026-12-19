@@ -34,17 +34,17 @@ Only `s{season}.{revision}` tags are release tags. `live` and `s{season}` are op
 
 ## Plugin Dependencies
 
-All five templates (Match, Scrim, Combine, Preseason, FA-Colo) run the same plugin set, plus CS2FOW on FA-Colo only.
+All five templates (Match, Scrim, Combine, Preseason, FA-Colo) run the same plugin set, plus CS2FOW on Combine and FA-Colo.
 
 Source of truth: [`manifest.yaml` in csconfederation/plugin-deploy](https://github.com/csconfederation/plugin-deploy/blob/main/manifest.yaml) — this table mirrors it and is updated at every release.
 
 | Plugin | Version | Templates | Notes |
 |--------|---------|-----------|-------|
 | MatchZy | [0.9.3-csc.1](https://github.com/csconfederation/MatchZy/releases/tag/0.9.3-csc.1) | All | CSC fork (private) of upstream 0.9.3 |
-| CSC Plugin | [0.4.0](https://github.com/csconfederation/csc-plugin/releases/tag/v0.4.0) | All | CSC server integration |
+| CSC Plugin | [0.4.1](https://github.com/csconfederation/csc-plugin/releases/tag/v0.4.1) | All | CSC server integration |
 | Metamod:Source | [2.0.0-git1494](https://github.com/alliedmodders/metamod-source/releases/tag/2.0.0.1494) | All | KHook-capable framework |
 | CounterStrikeSharp | [1.0.381](https://github.com/roflmuffin/CounterStrikeSharp/releases/tag/v1.0.381) | All | Upstream release |
-| CS2FOW | [1.1.0](https://github.com/csconfederation/cs2-fow/releases/tag/v1.1.0) | FA-Colo | CSC-owned anti-wallhack (private); map data `maps-1.42.0.1` |
+| CS2FOW | [1.1.1](https://github.com/csconfederation/cs2-fow/releases/tag/v1.1.1) | Combine, FA-Colo | CSC-owned anti-wallhack (private); map data `maps-1.42.0.2-11344699` |
 
 ---
 
@@ -65,6 +65,19 @@ Template for new entries:
 - Description of change
 - **Breaking:** Description of breaking change (if any)
 -->
+
+### s21.19 — 2026-12-19
+
+**Plugins:**
+- MatchZy 0.9.3-csc.1 (CSC fork) on all templates
+- CSC Plugin 0.4.1 on all templates
+- Metamod:Source 2.0.0-git1494 on all templates
+- CounterStrikeSharp 1.0.381 on all templates
+- CS2FOW 1.1.1 on Combine and FA-Colo
+
+**Changes:**
+- Add `configs/Combine/cfg/cs2fow.cfg`, identical to FA-Colo's (smoke occlusion on), for the CS2FOW rollout to Combine after the two-player acceptance test passed (Core-planning#756). Takes effect once plugin-deploy installs CS2FOW on `combine-template`; until then CS2 ignores the unknown commands.
+- Plugin table and this entry synced to plugin-deploy's manifest (CSC Plugin 0.4.1, CS2FOW 1.1.1).
 
 ### s21.18 — 2026-12-11
 
