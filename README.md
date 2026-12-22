@@ -22,21 +22,25 @@ configs/
 ├── Scrim/
 │   ├── cfg/
 │   │   └── ...
-│   └── addons/counterstrikesharp/plugins/CscPlugin/
-│       └── CscPlugin.json
+│   └── addons/counterstrikesharp/
+│       ├── configs/core.json
+│       └── plugins/CscPlugin/CscPlugin.json
 ├── Combine/
 │   └── cfg/
+│       ├── cs2fow.cfg
 │       └── ...
 ├── Preseason/
-    ├── cfg/
-    │   └── ...
-    └── addons/counterstrikesharp/plugins/CscPlugin/
-        └── CscPlugin.json
+│   ├── cfg/
+│   │   └── ...
+│   └── addons/counterstrikesharp/
+│       ├── configs/core.json
+│       └── plugins/CscPlugin/CscPlugin.json
 ├── 1v1/
 │   └── cfg/
 │       └── ...
 └── FA-Colo/
     └── cfg/
+        ├── cs2fow.cfg
         └── ...
 tools/
 ├── update_headers.sh
@@ -57,9 +61,11 @@ Each mode is self-contained with its own config chain and MatchZy files.
 - **`MatchZy/live_override.cfg`** — executed **after all players ready up** and MatchZy applies its live settings.
 - **`MatchZy/warmup.cfg`** — executed when the plugin loads for warmup.
 - **`MatchZy/admins.json`** — empty on purpose: it replaces the file older MatchZy zips shipped, which made the MatchZy author an admin. Staff get admin from CounterStrikeSharp flags.
+- **`cs2fow.cfg`** *(Combine and FA-Colo only)* — executed by the CS2FOW plugin at load, on every map change, and on `cs2fow_reload`.
+- **`addons/counterstrikesharp/configs/core.json`** *(Scrim and Preseason only)* — adds `.` as a CounterStrikeSharp chat trigger so `.map` reaches CscPlugin.
 - **`addons/counterstrikesharp/plugins/CscPlugin/CscPlugin.json`** *(Scrim and Preseason only)* — read by the [csc-plugin](https://github.com/csconfederation/csc-plugin) on load. Enables `MapChangeMode` so any player can run `!map <name>` / `!changemap <name>`, with short names aliased to engine names (e.g. `mirage` → `de_mirage`). `MapAliases` is the allowlist: list only the active map pool (`activeMapPool` in CSC-Core) and update it when the pool changes. JSON files are not header-stamped or linted.
 
-> Each Counter-Strike config includes a standardized header and a final `say` line for on-server version verification, except `MatchZy/config.cfg`.
+> Each Counter-Strike config includes a standardized header and a final `say` line for on-server version verification, except `MatchZy/config.cfg` and `MatchZy/live_override.cfg`.
 
 ---
 
@@ -82,10 +88,10 @@ All configuration files begin with a standardized header:
 
 ## 🔖 Footer Verification
 
-Counter-Strike config files end with a `say` line that echoes version info to the server console (excluding `MatchZy/config.cfg`):
+Counter-Strike config files end with a `say` line that echoes version info to the server console (excluding `MatchZy/config.cfg` and `MatchZy/live_override.cfg`):
 
 ```cfg
-say "> CSC Config Loaded | server.cfg | f5a42a2 | 2025-10-23 <"
+say "> CSC Match Config Loaded | server.cfg | f5a42a2 | 2025-10-23 <"
 ```
 
 This is also auto-stamped, allowing match admins to verify deployed versions in console or GOTV logs.
@@ -178,10 +184,10 @@ This repo includes an `.editorconfig` file for consistent formatting across edit
 
 ## ✅ Version Verification In-Game
 
-Every Counter-Strike config (excluding `MatchZy/config.cfg`) ends with a line like:
+Every Counter-Strike config (excluding `MatchZy/config.cfg` and `MatchZy/live_override.cfg`) ends with a line like:
 
 ```cfg
-say "> CSC Config Loaded | server.cfg | f5a42a2 | 2025-10-23 <"
+say "> CSC Match Config Loaded | server.cfg | f5a42a2 | 2025-10-23 <"
 ```
 
 These messages appear in console/GOTV logs and confirm the exact commit that was applied.
