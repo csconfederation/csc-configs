@@ -23,8 +23,7 @@ configs/
 │   ├── cfg/
 │   │   └── ...
 │   └── addons/counterstrikesharp/
-│       ├── configs/core.json
-│       └── plugins/CscPlugin/CscPlugin.json
+│       └── configs/core.json
 ├── Combine/
 │   └── cfg/
 │       ├── cs2fow.cfg
@@ -33,8 +32,7 @@ configs/
 │   ├── cfg/
 │   │   └── ...
 │   └── addons/counterstrikesharp/
-│       ├── configs/core.json
-│       └── plugins/CscPlugin/CscPlugin.json
+│       └── configs/{core,admin_overrides}.json
 ├── 1v1/
 │   └── cfg/
 │       └── ...
@@ -62,8 +60,8 @@ Each mode is self-contained with its own config chain and MatchZy files.
 - **`MatchZy/warmup.cfg`** — executed when the plugin loads for warmup.
 - **`MatchZy/admins.json`** — empty on purpose: it replaces the file older MatchZy zips shipped, which made the MatchZy author an admin. Staff get admin from CounterStrikeSharp flags.
 - **`cs2fow.cfg`** *(Combine and FA-Colo only)* — executed by the CS2FOW plugin at load, on every map change, and on `cs2fow_reload`.
-- **`addons/counterstrikesharp/configs/core.json`** *(Scrim and Preseason only)* — adds `.` as a CounterStrikeSharp chat trigger so `.map` reaches CscPlugin.
-- **`addons/counterstrikesharp/plugins/CscPlugin/CscPlugin.json`** *(Scrim and Preseason only)* — read by the [csc-plugin](https://github.com/csconfederation/csc-plugin) on load. Enables `MapChangeMode` so any player can run `!map <name>` / `!changemap <name>`, with short names aliased to engine names (e.g. `mirage` → `de_mirage`). `MapAliases` is the allowlist: list only the active map pool (`activeMapPool` in CSC-Core) and update it when the pool changes. JSON files are not header-stamped or linted.
+- **`addons/counterstrikesharp/configs/core.json`** *(Scrim and Preseason only)* — adds `.` as a CounterStrikeSharp chat trigger, so `.` works like `!` for every plugin command.
+- **`addons/counterstrikesharp/configs/admin_overrides.json`** *(Preseason only)* — lets any player use `!map` / `.map`. Scrims get their map from CSC-Core. Which maps they can pick is `matchzy_allowed_maps` in `MatchZy/config.cfg` (all templates): list only the active map pool (`activeMapPool` in CSC-Core) and update it when the pool changes. JSON files are not header-stamped or linted.
 
 > Each Counter-Strike config includes a standardized header and a final `say` line for on-server version verification, except `MatchZy/config.cfg` and `MatchZy/live_override.cfg`.
 
@@ -229,7 +227,7 @@ Merging a new top `### sNN.N` entry in `VERSIONS.md` to `main` publishes the rel
 git tag --contains f5a42a2
 ```
 
-Plugin versions (MatchZy, CSC Plugin, Metamod:Source, CounterStrikeSharp) are tracked in [VERSIONS.md](VERSIONS.md) — both current versions and historical versions for each release.
+Plugin versions (MatchZy, Metamod:Source, CounterStrikeSharp) are tracked in [VERSIONS.md](VERSIONS.md) — both current versions and historical versions for each release.
 
 ---
 
