@@ -76,7 +76,7 @@ Template for new entries:
 - **Breaking:** CSC Plugin is retired; MatchZy does its jobs (Core-planning#429). `CscPlugin.json` is gone from Scrim and Preseason, and so is `!changemap`: use `!map` or `.map`.
 - `matchzy_allowed_maps` in Match, Scrim, Combine, Preseason and FA-Colo: the maps `.map` accepts, with the same short names as before.
 - `admin_overrides.json` in Preseason lets any player use `.map`, as CSC Plugin did. On Scrim, players can no longer change the map: CSC-Core sets it from the booking.
-- `matchzy_time_to_start 600` in Combine and FA-Colo: the match is cancelled if not everyone has joined after 10 minutes, as CSC Plugin did.
+- `matchzy_time_to_start 600` in Combine and FA-Colo: the match is cancelled if anyone is missing when the 10 minutes run out. That includes a player who joined and left; CSC Plugin only checked that everyone had joined once.
 
 ### s21.19 — 2026-12-19
 
