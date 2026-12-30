@@ -40,8 +40,7 @@ Source of truth: [`manifest.yaml` in csconfederation/plugin-deploy](https://gith
 
 | Plugin | Version | Templates | Notes |
 |--------|---------|-----------|-------|
-| MatchZy | [0.9.3-csc.1](https://github.com/csconfederation/MatchZy/releases/tag/0.9.3-csc.1) | All | CSC fork (private) of upstream 0.9.3 |
-| CSC Plugin | [0.4.1](https://github.com/csconfederation/csc-plugin/releases/tag/v0.4.1) | All | CSC server integration |
+| MatchZy | [0.9.3-csc.3](https://github.com/csconfederation/MatchZy/releases/tag/0.9.3-csc.3) | All | CSC fork (private) of upstream 0.9.3 |
 | Metamod:Source | [2.0.0-git1494](https://github.com/alliedmodders/metamod-source/releases/tag/2.0.0.1494) | All | KHook-capable framework |
 | CounterStrikeSharp | [1.0.381](https://github.com/roflmuffin/CounterStrikeSharp/releases/tag/v1.0.381) | All | Upstream release |
 | CS2FOW | [1.1.1](https://github.com/csconfederation/cs2-fow/releases/tag/v1.1.1) | Combine, FA-Colo | CSC-owned anti-wallhack (private); map data `maps-1.42.0.2-11344699` |
@@ -57,7 +56,6 @@ Template for new entries:
 
 **Plugins:**
 - MatchZy x.x.x
-- CSC Plugin x.x.x
 - Metamod:Source x.x.x
 - CounterStrikeSharp x.x.x
 
@@ -65,6 +63,20 @@ Template for new entries:
 - Description of change
 - **Breaking:** Description of breaking change (if any)
 -->
+
+### s22.0 — 2026-12-30
+
+**Plugins:**
+- MatchZy 0.9.3-csc.3 (CSC fork) on all templates
+- Metamod:Source 2.0.0-git1494 on all templates
+- CounterStrikeSharp 1.0.381 on all templates
+- CS2FOW 1.1.1 on Combine and FA-Colo
+
+**Changes:**
+- **Breaking:** CSC Plugin is retired; MatchZy does its jobs (Core-planning#429). `CscPlugin.json` is gone from Scrim and Preseason, and so is `!changemap`: use `!map` or `.map`.
+- `matchzy_allowed_maps` in Match, Scrim, Combine, Preseason and FA-Colo: the maps `.map` accepts, with the same short names as before.
+- `admin_overrides.json` in Preseason lets any player use `.map`, as CSC Plugin did. On Scrim, players can no longer change the map: CSC-Core sets it from the booking.
+- `matchzy_time_to_start 600` in Combine and FA-Colo: the match is cancelled if anyone is missing when the 10 minutes run out. That includes a player who joined and left; CSC Plugin only checked that everyone had joined once.
 
 ### s21.19 — 2026-12-19
 
