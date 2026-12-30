@@ -43,7 +43,7 @@ Source of truth: [`manifest.yaml` in csconfederation/plugin-deploy](https://gith
 | MatchZy | [0.9.3-csc.3](https://github.com/csconfederation/MatchZy/releases/tag/0.9.3-csc.3) | All | CSC fork (private) of upstream 0.9.3 |
 | Metamod:Source | [2.0.0-git1494](https://github.com/alliedmodders/metamod-source/releases/tag/2.0.0.1494) | All | KHook-capable framework |
 | CounterStrikeSharp | [1.0.381](https://github.com/roflmuffin/CounterStrikeSharp/releases/tag/v1.0.381) | All | Upstream release |
-| CS2FOW | [1.1.1](https://github.com/csconfederation/cs2-fow/releases/tag/v1.1.1) | Combine, FA-Colo | CSC-owned anti-wallhack (private); map data `maps-1.42.0.2-11344699` |
+| CS2FOW | [1.2.0](https://github.com/csconfederation/cs2-fow/releases/tag/v1.2.0) | Combine, FA-Colo | CSC-owned anti-wallhack (private); map data `maps-1.42.0.2-11344699` |
 
 ---
 
@@ -63,6 +63,19 @@ Template for new entries:
 - Description of change
 - **Breaking:** Description of breaking change (if any)
 -->
+
+### s22.1 — 2026-12-30
+
+**Plugins:**
+- MatchZy 0.9.3-csc.3 (CSC fork) on all templates
+- Metamod:Source 2.0.0-git1494 on all templates
+- CounterStrikeSharp 1.0.381 on all templates
+- CS2FOW 1.2.0 on Combine and FA-Colo
+
+**Changes:**
+- CS2FOW 1.2.0 on Combine and FA-Colo (Core-planning#834): keeps hiding enemies while players fight through a smoke.
+- An HE now clears smoke within 200 units for 5 seconds (was 100 units, 2.5 seconds), matching the plugin.
+- `cs2fow_bullet_clear_seconds 0`: new setting, off until it's measured in game.
 
 ### s22.0 — 2026-12-30
 
