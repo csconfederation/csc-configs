@@ -64,7 +64,7 @@ Template for new entries:
 - **Breaking:** Description of breaking change (if any)
 -->
 
-### s22.0 — 2026-12-29
+### s22.0 — 2026-12-30
 
 **Plugins:**
 - MatchZy 0.9.3-csc.3 (CSC fork) on all templates
